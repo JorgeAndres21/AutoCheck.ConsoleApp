@@ -4,11 +4,11 @@ namespace autoCheck
     {
         public ItemVistoria(string nome, string status)
         {
-            Nome = nome;
-            Status = status;
+            this.nome = nome;
+            this.status = status;
         }
-        public string Nome { get; set; }
-        public string Status { get; set; }
+        public string nome { get; set; }
+        public string status { get; set; }
 
         public static bool ValidarStatus(string status)
         {
