@@ -1,4 +1,4 @@
-namespace autoChevk
+namespace autoCheck
 {
     public class ItemVistoria
     {
@@ -10,7 +10,7 @@ namespace autoChevk
         public string Nome { get; set; }
         public string Status { get; set; }
 
-        public bool ValidarStatus(string status)
+        public static bool ValidarStatus(string status)
         {
             bool validacao;
             if (status.ToLower() == "bom" || status.ToLower() == "regular" || status.ToLower() == "ruim")
