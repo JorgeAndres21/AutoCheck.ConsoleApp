@@ -2,8 +2,6 @@ namespace autoCheck
 {
     public class Carro : Veiculo
     {
-        public int qntdPortas { get; set; }
-
         public Carro(string marca, string modelo, int ano, int quilometragem, int qntdPortas)
         {
             this.marca = marca;
@@ -13,7 +11,7 @@ namespace autoCheck
             this.qntdPortas = qntdPortas;
             VistoriarItens();
         }
-
+        public int qntdPortas { get; set; }
         public override List<string> ObterCheckListObrigatorio()
         {
             List<string> checklist = base.ObterCheckListObrigatorio();
