@@ -30,5 +30,39 @@ namespace autoCheck
         {
             return ["Motor", "Transmissão", "Freios", "Rodas", "Lataria", "Farois", "Sistema elétrico"];
         }
+        public virtual void ConstruirClasse(params string[] props)
+        {
+            bool propIntBool;
+            string? propString;
+
+            foreach (string prop in props)
+            {
+                Console.Write($"{prop}: ");
+                if (prop == "ano" || prop == "quilometragem")
+                {
+                    propIntBool = int.TryParse(Console.ReadLine(), out int propInt);
+                    if (prop == "ano")
+                    {
+                        ano = propInt;
+                    }
+                    if (prop == "quilometragem")
+                    {
+                        ano = propInt;
+                    }
+                }
+                else
+                {
+                    propString = Console.ReadLine();
+                    if (prop == "marca")
+                    {
+                        marca = propString;
+                    }
+                    if (prop == "modelo")
+                    {
+                        modelo = propString;
+                    }
+                }
+            }
+        }
     }
 }
