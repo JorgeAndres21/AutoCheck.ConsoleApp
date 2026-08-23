@@ -25,7 +25,7 @@ public class MotorVistoria
 
                 while (string.IsNullOrWhiteSpace(tipoVeiculo) || !VeiculoValido(tipoVeiculo))
                 {
-                    Console.WriteLine("Qual é o tipo de Veiculo? (Carro, Moto ou Caminhão): ");
+                    Console.Write("Qual é o tipo de Veiculo? (Carro, Moto ou Caminhão): ");
                     tipoVeiculo = Console.ReadLine();
                 }
                 if (VeiculoValido(tipoVeiculo))
@@ -35,6 +35,15 @@ public class MotorVistoria
                     {
                         ListaDeVistoriados.Add(new Carro());
                     }
+                    else if (textoFormatado == "moto")
+                    {
+                        ListaDeVistoriados.Add(new Moto());
+                    }
+                    else if (textoFormatado == "caminhao")
+                    {
+                        ListaDeVistoriados.Add(new Caminhao());
+                    }
+
                 }
             }
             else if (opcaoInt == 2)
@@ -50,12 +59,20 @@ public class MotorVistoria
                         case Carro carro:
                             Console.WriteLine($"Quantidade de portas: {carro.qntdPortas}\n");
                             break;
-                        case Moto:
+                        case Moto moto:
+                            Console.WriteLine($"Cilindradas: {moto.cilindradas}");
                             break;
-                        case Caminhao:
+                        case Caminhao caminhao:
+                            Console.WriteLine($"Quantidade de Eixos: {caminhao.qntdEixos}");
+                            Console.WriteLine($"Quantidade de Eixos: {caminhao.capacidadeCargaToneladas}");
                             break;
                     }
                 }
+            }
+            else if (opcaoInt == 3)
+            {
+                Console.WriteLine("\nAté mais!\n");
+                motorAtivo = false;
             }
         } while (motorAtivo);
     }

@@ -5,6 +5,7 @@ namespace autoCheck
         public Carro()
         {
             ConstruirClasse("marca", "modelo", "ano", "quilometragem", "qntdPortas");
+            VistoriarItens();
         }
         public Carro(string marca, string modelo, int ano, int quilometragem, int qntdPortas)
         {

@@ -2,6 +2,11 @@ namespace autoCheck
 {
     public class Caminhao : Veiculo
     {
+        public Caminhao()
+        {
+            ConstruirClasse("marca", "modelo", "ano", "quilometragem", "qntdEixos", "capacidadeCargaToneladas");
+            VistoriarItens();
+        }
         public Caminhao(string marca, string modelo, int ano, int quilometragem,
          int qntdEixos, double capacidadeCargaToneladas)
         {
@@ -21,6 +26,34 @@ namespace autoCheck
             checkList.Add("Tacógrafo");
             checkList.Add("Trava e lona da caçamba");
             return checkList;
+        }
+        public override void ConstruirClasse(params string[] props)
+        {
+            base.ConstruirClasse(props);
+
+            foreach (string prop in props)
+            {
+                bool propBool = int.TryParse(Console.ReadLine(), out int propInt);
+                if (prop == "qntdEixos")
+                {
+                    while (!propBool)
+                    {
+                        Console.Write($"{prop}: ");
+                        propBool = int.TryParse(Console.ReadLine(), out propInt);
+                    }
+                    qntdEixos = propInt;
+                }
+                if (prop == "capacidadeCargaToneladas")
+                {
+                    propBool = double.TryParse(Console.ReadLine(), out double propDouble);
+                    while (!propBool)
+                    {
+                        Console.Write($"{prop}: ");
+                        propBool = double.TryParse(Console.ReadLine(), out propDouble);
+                    }
+                    capacidadeCargaToneladas = propDouble;
+                }
+            }
         }
     }
 }
