@@ -17,10 +17,6 @@ namespace autoCheck
             VistoriarItens();
         }
         public int qntdPortas { get; set; }
-        public int GetQntdPortas()
-        {
-            return qntdPortas;
-        }
         public override List<string> ObterCheckListObrigatorio() // Adiciona novos itens unicos na lista ObterCheckListObrigatorio
         {
             List<string> checklist = base.ObterCheckListObrigatorio();
