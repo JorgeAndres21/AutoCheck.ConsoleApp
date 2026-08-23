@@ -22,7 +22,7 @@ namespace autoCheck
         public double capacidadeCargaToneladas { get; set; }
         public override List<string> ObterCheckListObrigatorio()
         {
-            List<string> checkList = base.ObterCheckListObrigatorio();
+            List<string> checkList = base.ObterCheckListObrigatorio(); // Adiciona novos itens unicos na lista ObterCheckListObrigatorio
             checkList.Add("Tacógrafo");
             checkList.Add("Trava e lona da caçamba");
             return checkList;

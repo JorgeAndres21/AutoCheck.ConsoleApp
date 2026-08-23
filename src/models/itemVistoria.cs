@@ -10,7 +10,7 @@ namespace autoCheck
         public string nome { get; set; }
         public string status { get; set; }
 
-        public static bool ValidarStatus(string status)
+        public static bool ValidarStatus(string status) // Valida que entrada do usuario seja só [bom, regular, ruim]
         {
             bool validacao;
             if (status.ToLower() == "bom" || status.ToLower() == "regular" || status.ToLower() == "ruim")

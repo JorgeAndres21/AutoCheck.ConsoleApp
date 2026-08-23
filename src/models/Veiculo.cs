@@ -8,11 +8,11 @@ namespace autoCheck
         public int quilometragem { get; set; }
         public List<ItemVistoria> VistoriaRealizada = new List<ItemVistoria>();
 
-        public void AdicionarItemVistoriado(string nome, string status)
+        public void AdicionarItemVistoriado(string nome, string status) // Adiciona um novo item na lista VistoriaRealizada
         {
             VistoriaRealizada.Add(new ItemVistoria(nome, status));
         }
-        public void VistoriarItens()
+        public void VistoriarItens() // Lê todos os itens á vistoriar e chama o metodo AdicionarItemVistoriado
         {
             foreach (string itemObrigatorio in ObterCheckListObrigatorio())
             {
@@ -26,11 +26,11 @@ namespace autoCheck
                 AdicionarItemVistoriado(itemObrigatorio, statusReadLine);
             }
         }
-        public virtual List<string> ObterCheckListObrigatorio()
+        public virtual List<string> ObterCheckListObrigatorio() // Retorna todos os itens que por padrão todos os veiculos devem vistoriar
         {
             return ["Motor", "Transmissão", "Freios", "Rodas", "Lataria", "Farois", "Sistema elétrico"];
         }
-        public virtual void ConstruirClasse(params string[] props)
+        public virtual void ConstruirClasse(params string[] props) // Constroi a classe quando não tem argumentos
         {
             bool propIntBool;
             string? propString;

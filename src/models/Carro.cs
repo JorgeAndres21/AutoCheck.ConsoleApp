@@ -21,7 +21,7 @@ namespace autoCheck
         {
             return qntdPortas;
         }
-        public override List<string> ObterCheckListObrigatorio()
+        public override List<string> ObterCheckListObrigatorio() // Adiciona novos itens unicos na lista ObterCheckListObrigatorio
         {
             List<string> checklist = base.ObterCheckListObrigatorio();
             checklist.Add("Triângulo de sinalização");

@@ -4,7 +4,7 @@ public class MotorVistoria
 {
     List<Veiculo> ListaDeVistoriados = new List<Veiculo>();
     public int pontuacaoTotal { get; set; }
-    public void ExecutarPrograma()
+    public void ExecutarPrograma() // Roda todo o Motor de vistoria
     {
         bool motorAtivo = true;
         Console.WriteLine("=================================================================");
@@ -124,7 +124,7 @@ public class MotorVistoria
             }
         } while (motorAtivo);
     }
-    private bool VeiculoValido(string tipoVeiculo)
+    private bool VeiculoValido(string tipoVeiculo) // Valida que a entrada do usuario seja só [carro, moto, caminhao]
     {
         bool validacao;
         string textoFormatado = tipoVeiculo.ToLower();
@@ -149,7 +149,7 @@ public class MotorVistoria
                 }
         return validacao;
     }
-    private void ImprimirRelatorio(double percentual)
+    private void ImprimirRelatorio(double percentual) // Imprime no terminal se o veiculo esta apto para a compra/venda
     {
         if (percentual <= 100 && percentual >= 90)
         {
@@ -170,7 +170,7 @@ public class MotorVistoria
             Console.WriteLine($"Ação corporativa: Veiculo recusado pela concessionária.\n");
         }
     }
-    private void TipoCorrecaoVeiculo(List<ItemVistoria> itens)
+    private void TipoCorrecaoVeiculo(List<ItemVistoria> itens) // Imprime no terminal o tipo de manutenção que se deve de fazer debendendo do status
     {
         var acoesManutencao = new Dictionary<(string Item, string Status), string>
     {

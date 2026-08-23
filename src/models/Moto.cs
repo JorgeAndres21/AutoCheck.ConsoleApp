@@ -17,7 +17,7 @@ namespace autoCheck
             VistoriarItens();
         }
         public int cilindradas { get; set; }
-        public override List<string> ObterCheckListObrigatorio()
+        public override List<string> ObterCheckListObrigatorio() // Adiciona novos itens unicos na lista ObterCheckListObrigatorio
         {
             List<string> checkList = base.ObterCheckListObrigatorio();
             checkList.Add("Pezinho lateral");
