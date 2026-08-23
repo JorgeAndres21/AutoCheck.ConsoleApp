@@ -66,14 +66,14 @@ public class MotorVistoria
                     switch (veiculo)
                     {
                         case Carro carro:
-                            Console.WriteLine($"Quantidade de portas: {carro.qntdPortas}\n");
+                            Console.WriteLine($"- Quantidade de portas: {carro.qntdPortas}\n");
                             break;
                         case Moto moto:
-                            Console.WriteLine($"Cilindradas: {moto.cilindradas}cc\n");
+                            Console.WriteLine($"- Cilindradas: {moto.cilindradas}cc\n");
                             break;
                         case Caminhao caminhao:
-                            Console.WriteLine($"Quantidade de Eixos: {caminhao.qntdEixos}\n");
-                            Console.WriteLine($"Capacidade de carga (Toneladas): {caminhao.capacidadeCargaToneladas}tn\n");
+                            Console.WriteLine($"- Quantidade de Eixos: {caminhao.qntdEixos}\n");
+                            Console.WriteLine($"- Capacidade de carga (Toneladas): {caminhao.capacidadeCargaToneladas}tn\n");
                             break;
                     }
                     Console.WriteLine($"> AVALIAÇÃO DOS ITENS INSPECINADOS ({veiculo.VistoriaRealizada.Count} ITENS)\n");
@@ -112,6 +112,7 @@ public class MotorVistoria
 
                     Console.WriteLine("> RELATÓRIO DE PENDÊNCIAS E APONTAMENTOS\n");
                     TipoCorrecaoVeiculo(veiculo.VistoriaRealizada);
+                    pontuacaoTotal = 0;
                 }
                 Console.WriteLine("=================================================================");
                 Console.WriteLine("\tFIM DO PROCESSO DE VISTORIAS");
@@ -197,12 +198,12 @@ public class MotorVistoria
         { ("Lataria", "regular"), "Aplicação de proteção anticorrosiva." },
         { ("Farois", "regular"), "Regulagem do foco de luz e limpeza das lentes amareladas." },
         { ("Sistema elétrico", "regular"), "Teste de carga da bateria e verificação dos cabos e aterramento." },
-        { ("Triângulo de sinalização", "regular"), "Troca do kit de engrenagens." },
-        { ("Estepe e macaco", "regular"), "Troca imediata dos discos e pinças." },
-        { ("Pezinho lateral", "regular"), "Substituição do aro trincado e substituição de pneus." },
-        { ("Manetes freio/embreagem", "regular"), "Reparo estrutural da coluna ou chassi." },
-        { ("Tacógrafo", "regular"), "Substituição completa do conjunto óptico." },
-        { ("Trava e lona da caçamba", "regular"), "Substituição do alternador queimado." }
+        { ("Triângulo de sinalização", "regular"), "Verificação das travas de fixação e limpeza da superfície refletiva." },
+        { ("Estepe e macaco", "regular"), "Calibragem da pressão do estepe e lubrificação do fuso do macaco." },
+        { ("Pezinho lateral", "regular"), "Lubrificação da articulação e verificação da tensão da mola de retorno." },
+        { ("Manetes freio/embreagem", "regular"), "Regulagem do curso livre e lubrificação dos cabos de acionamento." },
+        { ("Tacógrafo", "regular"), "Calibração do equipamento e selagem anual do disco/sensor." },
+        { ("Trava e lona da caçamba", "regular"), "Inspeção visual contra rasgos na lona e lubrificação dos ganchos e trincos." }
     };
 
         Console.WriteLine("\n# ITENS CRÍTICOS / REPROVADOS\n");
