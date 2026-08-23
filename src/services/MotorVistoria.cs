@@ -153,19 +153,19 @@ public class MotorVistoria
     {
         if (percentual <= 100 && percentual >= 90)
         {
-            Console.WriteLine($"Percentual atingido: {percentual}%.");
+            Console.WriteLine($"Percentual atingido: {percentual:F2}%.");
             Console.WriteLine($"Clasificação final: Aprovado com excêlencia.");
             Console.WriteLine($"Ação corporativa: Liberado para compra/venda.\n");
         }
         else if (percentual <= 89 && percentual >= 60)
         {
-            Console.WriteLine($"Percentual atingido: {percentual}%.");
+            Console.WriteLine($"Percentual atingido: {percentual:F2}%.");
             Console.WriteLine($"Clasificação final: Aprovado com Apontamentos.");
             Console.WriteLine($"Ação corporativa: Exige desconto na compra para reparos na oficina\n");
         }
         else
         {
-            Console.WriteLine($"Percentual atingido: {percentual}%.");
+            Console.WriteLine($"Percentual atingido: {percentual:F2}%.");
             Console.WriteLine($"Clasificação final: Reprovado na vistoria.");
             Console.WriteLine($"Ação corporativa: Veiculo recusado pela concessionária.\n");
         }
