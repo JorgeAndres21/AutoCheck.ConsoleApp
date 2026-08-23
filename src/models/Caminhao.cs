@@ -33,9 +33,13 @@ namespace autoCheck
 
             foreach (string prop in props)
             {
-                bool propBool = int.TryParse(Console.ReadLine(), out int propInt);
+                if (prop == "qntdEixos" || prop == "capacidadeCargaToneladas")
+                {
+                    Console.Write($"{prop}: ");
+                }
                 if (prop == "qntdEixos")
                 {
+                    bool propBool = int.TryParse(Console.ReadLine(), out int propInt);
                     while (!propBool)
                     {
                         Console.Write($"{prop}: ");
@@ -43,9 +47,9 @@ namespace autoCheck
                     }
                     qntdEixos = propInt;
                 }
-                if (prop == "capacidadeCargaToneladas")
+                else if (prop == "capacidadeCargaToneladas")
                 {
-                    propBool = double.TryParse(Console.ReadLine(), out double propDouble);
+                    bool propBool = double.TryParse(Console.ReadLine(), out double propDouble);
                     while (!propBool)
                     {
                         Console.Write($"{prop}: ");

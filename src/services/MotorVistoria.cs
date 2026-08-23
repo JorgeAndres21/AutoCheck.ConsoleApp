@@ -3,6 +3,7 @@ using autoCheck;
 public class MotorVistoria
 {
     List<Veiculo> ListaDeVistoriados = new List<Veiculo>();
+    public int pontuacaoTotal { get; set; }
     // public int totalPontos { get; set; }
     public void ExecutarPrograma()
     {
@@ -48,26 +49,81 @@ public class MotorVistoria
             }
             else if (opcaoInt == 2)
             {
+                if (ListaDeVistoriados.Count < 1)
+                {
+                    Console.WriteLine("\nNENHUMA VISTORIA ENCONTRADA\n");
+                }
+                int index = 1;
+
                 foreach (Veiculo veiculo in ListaDeVistoriados)
                 {
-                    Console.WriteLine($"\nMarca: {veiculo.marca}");
-                    Console.WriteLine($"Modelo: {veiculo.modelo}");
-                    Console.WriteLine($"Ano: {veiculo.ano}");
-                    Console.WriteLine($"Quilometragem: {veiculo.quilometragem}");
+                    Console.WriteLine($"\n[{index}/{ListaDeVistoriados.Count}] PROCESSANDO VISTORIA...");
+                    Console.WriteLine("\n------------------------------------------\n");
+                    Console.WriteLine("> DADOS DO VEÍCULO:\n");
+                    Console.WriteLine($"- Marca: {veiculo.marca}\n");
+                    Console.WriteLine($"- Modelo: {veiculo.modelo}\n");
+                    Console.WriteLine($"- Ano: {veiculo.ano}\n");
+                    Console.WriteLine($"- Quilometragem: {veiculo.quilometragem}\n");
                     switch (veiculo)
                     {
                         case Carro carro:
                             Console.WriteLine($"Quantidade de portas: {carro.qntdPortas}\n");
                             break;
                         case Moto moto:
-                            Console.WriteLine($"Cilindradas: {moto.cilindradas}");
+                            Console.WriteLine($"Cilindradas: {moto.cilindradas}cc\n");
                             break;
                         case Caminhao caminhao:
-                            Console.WriteLine($"Quantidade de Eixos: {caminhao.qntdEixos}");
-                            Console.WriteLine($"Quantidade de Eixos: {caminhao.capacidadeCargaToneladas}");
+                            Console.WriteLine($"Quantidade de Eixos: {caminhao.qntdEixos}\n");
+                            Console.WriteLine($"Capacidade de carga (Toneladas): {caminhao.capacidadeCargaToneladas}tn\n");
                             break;
                     }
+                    Console.WriteLine($"> AVALIAÇÃO DOS ITENS INSPECINADOS ({veiculo.VistoriaRealizada.Count} ITENS)\n");
+                    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+                    {
+                        string pointer;
+                        int pontos = 0;
+                        if (item.status.ToLower() == "bom")
+                        {
+                            pontos = 10;
+                            pointer = "OK";
+                        }
+                        else if (item.status.ToLower() == "regular")
+                        {
+                            pontos = 0;
+                            pointer = "!";
+                        }
+                        else
+                        {
+                            pointer = "X";
+                        }
+                        pontuacaoTotal += pontos;
+                        Console.WriteLine($"[{pointer}] {item.nome} ---> {item.status} ({pontos}Pts)\n");
+                    }
+                    index += 1;
+                    int totalPontosPosiveis = veiculo.VistoriaRealizada.Count * 10;
+                    double precentualAprovacao = (double)pontuacaoTotal / totalPontosPosiveis * 100;
+
+                    Console.WriteLine("> RESUMO DA PONTUAÇÃO\n");
+                    Console.WriteLine($"Pontuação atingida: {pontuacaoTotal}Pts de {totalPontosPosiveis}Pts\n");
+                    Console.WriteLine($"Percentual de aprovação: {precentualAprovacao:F2}%\n");
+
+                    Console.WriteLine("> RELATÓRIO DE MANUTENÇÃO E RECOMENDAÇÕES DA OFICINA\n");
+                    if (precentualAprovacao <= 100 && precentualAprovacao >= 90)
+                    {
+                        //
+                    }
+                    else if (precentualAprovacao <= 89 && precentualAprovacao >= 60)
+                    {
+                        //
+                    }
+                    else
+                    {
+                        //
+                    }
                 }
+                Console.WriteLine("=================================================================");
+                Console.WriteLine("\tFIM DO PROCESSO DE VISTORIAS");
+                Console.WriteLine("=================================================================");
             }
             else if (opcaoInt == 3)
             {
@@ -76,7 +132,7 @@ public class MotorVistoria
             }
         } while (motorAtivo);
     }
-    private static bool VeiculoValido(string tipoVeiculo)
+    private bool VeiculoValido(string tipoVeiculo)
     {
         bool validacao;
         string textoFormatado = tipoVeiculo.ToLower();

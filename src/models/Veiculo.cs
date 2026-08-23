@@ -37,7 +37,10 @@ namespace autoCheck
 
             foreach (string prop in props)
             {
-                Console.Write($"{prop}: ");
+                if (prop != "qntdEixos" && prop != "capacidadeCargaToneladas")
+                {
+                    Console.Write($"{prop}: ");
+                }
                 if (prop == "ano" || prop == "quilometragem")
                 {
 
