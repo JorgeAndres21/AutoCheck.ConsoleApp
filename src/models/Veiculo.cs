@@ -40,17 +40,23 @@ namespace autoCheck
                 Console.Write($"{prop}: ");
                 if (prop == "ano" || prop == "quilometragem")
                 {
+
                     propIntBool = int.TryParse(Console.ReadLine(), out int propInt);
+                    while (!propIntBool)
+                    {
+                        Console.Write($"{prop}: ");
+                        propIntBool = int.TryParse(Console.ReadLine(), out propInt);
+                    }
                     if (prop == "ano")
                     {
                         ano = propInt;
                     }
                     if (prop == "quilometragem")
                     {
-                        ano = propInt;
+                        quilometragem = propInt;
                     }
                 }
-                else
+                else if (prop == "marca" || prop == "modelo")
                 {
                     propString = Console.ReadLine();
                     if (prop == "marca")

@@ -4,7 +4,7 @@ namespace autoCheck
     {
         public Carro()
         {
-            ConstruirClasse("marca", "modelo", "ano", "quilometragem", "qntdportas");
+            ConstruirClasse("marca", "modelo", "ano", "quilometragem", "qntdPortas");
         }
         public Carro(string marca, string modelo, int ano, int quilometragem, int qntdPortas)
         {
@@ -33,10 +33,14 @@ namespace autoCheck
 
             foreach (string prop in props)
             {
-                bool propIntBool;
                 if (prop == "qntdPortas")
                 {
-                    propIntBool = int.TryParse(Console.ReadLine(), out int propInt);
+                    bool propIntBool = int.TryParse(Console.ReadLine(), out int propInt);
+                    while (!propIntBool)
+                    {
+                        Console.Write($"{prop}: ");
+                        propIntBool = int.TryParse(Console.ReadLine(), out propInt);
+                    }
                     qntdPortas = propInt;
                 }
             }

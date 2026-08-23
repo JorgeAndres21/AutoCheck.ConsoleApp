@@ -41,10 +41,20 @@ public class MotorVistoria
             {
                 foreach (Veiculo veiculo in ListaDeVistoriados)
                 {
-                    Console.WriteLine($"Marca: {veiculo.marca}");
+                    Console.WriteLine($"\nMarca: {veiculo.marca}");
                     Console.WriteLine($"Modelo: {veiculo.modelo}");
                     Console.WriteLine($"Ano: {veiculo.ano}");
                     Console.WriteLine($"Quilometragem: {veiculo.quilometragem}");
+                    switch (veiculo)
+                    {
+                        case Carro carro:
+                            Console.WriteLine($"Quantidade de portas: {carro.qntdPortas}\n");
+                            break;
+                        case Moto:
+                            break;
+                        case Caminhao:
+                            break;
+                    }
                 }
             }
         } while (motorAtivo);
