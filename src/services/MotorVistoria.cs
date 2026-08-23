@@ -13,7 +13,7 @@ public class MotorVistoria
 
         do
         {
-            Console.WriteLine("1 - Realizar nova vistoria.");
+            Console.WriteLine("\n1 - Realizar nova vistoria.");
             Console.WriteLine("2 - Exibir relatório das vistorias.");
             Console.WriteLine("3 - Sair.");
             Console.Write("Escolha uma opção: ");
@@ -39,7 +39,7 @@ public class MotorVistoria
                     {
                         ListaDeVistoriados.Add(new Moto());
                     }
-                    else if (textoFormatado == "caminhao")
+                    else if (textoFormatado == "caminhao" || textoFormatado == "caminhão")
                     {
                         ListaDeVistoriados.Add(new Caminhao());
                     }
@@ -88,7 +88,7 @@ public class MotorVistoria
                         }
                         else if (item.status.ToLower() == "regular")
                         {
-                            pontos = 0;
+                            pontos = 5;
                             pointer = "!";
                         }
                         else
@@ -111,18 +111,7 @@ public class MotorVistoria
                     ImprimirRelatorio(precentualAprovacao);
 
                     Console.WriteLine("> RELATÓRIO DE PENDÊNCIAS E APONTAMENTOS\n");
-                    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-                    {
-                        Console.WriteLine("# ITENS CRÍTICOS / REPROVADOS");
-                        if (item.status == "ruim")
-                        {
-                            Console.WriteLine($"- {item.status}: ");
-                        }
-                        else if (item.status == "regular")
-                        {
-                            Console.WriteLine($"- {item.status}: ");
-                        }
-                    }
+                    TipoCorrecaoVeiculo(veiculo.VistoriaRealizada);
                 }
                 Console.WriteLine("=================================================================");
                 Console.WriteLine("\tFIM DO PROCESSO DE VISTORIAS");
@@ -181,109 +170,58 @@ public class MotorVistoria
             Console.WriteLine($"Ação corporativa: Veiculo recusado pela concessionária.\n");
         }
     }
-    private void TipoCorrecaoVeiculo(params ItemVistoria[] itens)
+    private void TipoCorrecaoVeiculo(List<ItemVistoria> itens)
     {
-        Console.WriteLine("# ITENS CRÍTICOS / REPROVADOS");
+        var acoesManutencao = new Dictionary<(string Item, string Status), string>
+    {
+    //  STATUS: RUIM 
+        { ("Motor", "ruim"), "Retífica do bloco." },
+        { ("Transmissão", "ruim"), "Troca do kit de engrenagens." },
+        { ("Freios", "ruim"), "Troca imediata dos discos e pinças." },
+        { ("Rodas", "ruim"), "Substituição do aro trincado e substituição de pneus." },
+        { ("Lataria", "ruim"), "Reparo estrutural da coluna ou chassi." },
+        { ("Farois", "ruim"), "Substituição completa do conjunto óptico." },
+        { ("Sistema elétrico", "ruim"), "Substituição do alternador queimado." },
+        { ("Triângulo de sinalização", "ruim"), "Substituição imediata do triângulo quebrado." },
+        { ("Estepe e macaco", "ruim"), "Troca do macaco empenado e substituição do estepe ou desgastado." },
+        { ("Pezinho lateral", "ruim"), "Troca da mola quebrada." },
+        { ("Manetes freio/embreagem", "ruim"), "Substituição urgente do manete quebrado." },
+        { ("Tacógrafo", "ruim"), "Reparo imediato por travamento do mecanismo." },
+        { ("Trava e lona da caçamba", "ruim"), "Troca do mecanismo de trava quebrado." },
+
+    //  STATUS: REGULAR 
+        { ("Motor", "regular"), "Troca do óleo e dos filtros de ar e combustível." },
+        { ("Transmissão", "regular"), "Substituição do fluido de câmbio e regulagem da embreagem." },
+        { ("Freios", "regular"), "Inspeção do nível do fluido e substituição das pastilhas." },
+        { ("Rodas", "regular"), "Alinhamento da suspensão, balanceamento e rodízio dos pneus." },
+        { ("Lataria", "regular"), "Aplicação de proteção anticorrosiva." },
+        { ("Farois", "regular"), "Regulagem do foco de luz e limpeza das lentes amareladas." },
+        { ("Sistema elétrico", "regular"), "Teste de carga da bateria e verificação dos cabos e aterramento." },
+        { ("Triângulo de sinalização", "regular"), "Troca do kit de engrenagens." },
+        { ("Estepe e macaco", "regular"), "Troca imediata dos discos e pinças." },
+        { ("Pezinho lateral", "regular"), "Substituição do aro trincado e substituição de pneus." },
+        { ("Manetes freio/embreagem", "regular"), "Reparo estrutural da coluna ou chassi." },
+        { ("Tacógrafo", "regular"), "Substituição completa do conjunto óptico." },
+        { ("Trava e lona da caçamba", "regular"), "Substituição do alternador queimado." }
+    };
+
+        Console.WriteLine("\n# ITENS CRÍTICOS / REPROVADOS\n");
+
         foreach (ItemVistoria item in itens)
         {
-            string nomeDoItem = item.nome;
+            bool acaoBool = acoesManutencao.TryGetValue((item.nome, item.status), out string? acao);
             if (item.status == "ruim")
             {
-                switch (nomeDoItem)
-                {
-                    // Itens padrão
-                    case "Motor":
-                        Console.WriteLine($"- {nomeDoItem}: Retífica do bloco.");
-                        break;
-                    case "Transmissão":
-                        Console.WriteLine($"- {nomeDoItem}: Troca do kit de engrenagens.");
-                        break;
-                    case "Freios":
-                        Console.WriteLine($"- {nomeDoItem}: Troca imediata dos discos e pinças.");
-                        break;
-                    case "Rodas":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição do aro trincado e substituição de pneus.");
-                        break;
-                    case "Lataria":
-                        Console.WriteLine($"- {nomeDoItem}: Reparo estrutural da coluna ou chassi.");
-                        break;
-                    case "Farois":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição completa do conjunto óptico.");
-                        break;
-                    case "Sistema elétrico":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição do alternador queimado.");
-                        break;
-                    // Carro
-                    case "Triângulo de sinalização":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição imediata do triângulo quebrado.");
-                        break;
-                    case "Estepe e macaco":
-                        Console.WriteLine($"- {nomeDoItem}: Troca do macaco empenado e substituição do estepe ou desgastado.");
-                        break;
-                    // Moto
-                    case "Pezinho lateral":
-                        Console.WriteLine($"- {nomeDoItem}: Troca da mola quebrada.");
-                        break;
-                    case "Manetes freio/embreagem":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição urgente do manete quebrado.");
-                        break;
-                    // Caminhão
-                    case "Tacógrafo":
-                        Console.WriteLine($"- {nomeDoItem}: Reparo imediato por travamento do mecanismo.");
-                        break;
-                    case "Trava e lona da caçamba":
-                        Console.WriteLine($"- {nomeDoItem}: Troca do mecanismo de trava quebrado.");
-                        break;
-                }
+                Console.WriteLine($"- {item.nome}: {acao}");
             }
-            else if (item.status == "regular")
+        }
+        Console.WriteLine("\n# ITENS DE ATENÇÃO\n");
+        foreach (ItemVistoria item in itens)
+        {
+            bool acaoBool = acoesManutencao.TryGetValue((item.nome, item.status), out string? acao);
+            if (item.status == "regular")
             {
-                switch (nomeDoItem)
-                {
-                    // Itens padrão
-                    case "Motor":
-                        Console.WriteLine($"- {nomeDoItem}: Troca do óleo e dos filtros de ar e combustível.");
-                        break;
-                    case "Transmissão":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição do fluido de câmbio e regulagem da embreagem.");
-                        break;
-                    case "Freios":
-                        Console.WriteLine($"- {nomeDoItem}: Inspeção do nível do fluido e substituição das pastilhas.");
-                        break;
-                    case "Rodas":
-                        Console.WriteLine($"- {nomeDoItem}: Alinhamento da suspensão, balanceamento e rodízio dos pneus.");
-                        break;
-                    case "Lataria":
-                        Console.WriteLine($"- {nomeDoItem}: Aplicação de proteção anticorrosiva");
-                        break;
-                    case "Farois":
-                        Console.WriteLine($"- {nomeDoItem}: Regulagem do foco de luz e limpeza das lentes amareladas.");
-                        break;
-                    case "Sistema elétrico":
-                        Console.WriteLine($"- {nomeDoItem}: Teste de carga da bateria e verificação dos cabos e aterramento.");
-                        break;
-                    // Carro
-                    case "Triângulo de sinalização":
-                        Console.WriteLine($"- {nomeDoItem}: Troca do kit de engrenagens.");
-                        break;
-                    case "Estepe e macaco":
-                        Console.WriteLine($"- {nomeDoItem}: Troca imediata dos discos e pinças.");
-                        break;
-                    // Moto
-                    case "Pezinho lateral":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição do aro trincado e substituição de pneus.");
-                        break;
-                    case "Manetes freio/embreagem":
-                        Console.WriteLine($"- {nomeDoItem}: Reparo estrutural da coluna ou chassi.");
-                        break;
-                    // Caminhão
-                    case "Tacógrafo":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição completa do conjunto óptico.");
-                        break;
-                    case "Trava e lona da caçamba":
-                        Console.WriteLine($"- {nomeDoItem}: Substituição do alternador queimado.");
-                        break;
-                }
+                Console.WriteLine($"- {item.nome}: {acao}");
             }
         }
     }
